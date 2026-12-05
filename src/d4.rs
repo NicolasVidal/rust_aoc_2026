@@ -1,15 +1,19 @@
-pub fn p1(s: &str) -> usize {
+pub const fn p1(s: &str) -> usize {
     p1_bytes(s.as_bytes(), false)
 }
 
-pub fn handle_pattern(pattern: &[u8], pattern_length: usize) -> usize {
-    let mut buff = Vec::with_capacity(pattern_length);
-    'i: for i in 1..=pattern_length {
-        buff.clear();
-        for j in 0..pattern_length {
+pub const fn handle_pattern(pattern: &[u8], pattern_length: usize) -> usize {
+    #[allow(clippy::large_stack_arrays)]
+    let mut buff = [b'.'; 40_000];
+    let mut i = 1;
+    'i: while i <= pattern_length {
+        let mut buff_pos = 0;
+        let mut j = 0;
+        while j < pattern_length {
             let new = pattern[j];
             if j < i {
-                buff.push(new);
+                buff[buff_pos] = new;
+                buff_pos += 1;
             } else {
                 let idx = j % i;
                 let old = buff[idx];
@@ -17,19 +21,24 @@ pub fn handle_pattern(pattern: &[u8], pattern_length: usize) -> usize {
                     (b'?', _) => buff[idx] = new,
                     (_, b'?') => {}
                     (o, n) if o == n => {}
-                    _ => continue 'i,
+                    _ => {
+                        i += 1;
+                        continue 'i;
+                    }
                 }
             }
+            j += 1;
         }
         return i;
     }
     panic!("Not Found !");
 }
 
-pub fn p1_bytes(bytes: &[u8], skip_new_lines: bool) -> usize {
+pub const fn p1_bytes(bytes: &[u8], skip_new_lines: bool) -> usize {
     let mut i = 0;
 
-    let mut pattern = vec![];
+    #[allow(clippy::large_stack_arrays)]
+    let mut pattern = [b'.'; 40_000];
     let mut pattern_pos = 0;
     let mut total = 0;
     while i < bytes.len() {
@@ -38,13 +47,10 @@ pub fn p1_bytes(bytes: &[u8], skip_new_lines: bool) -> usize {
             if pattern_pos > 0 {
                 total += handle_pattern(&pattern, pattern_pos);
             }
-            pattern.clear();
             pattern_pos = 0;
-        } else {
-            if c != b'\r' && c != b'\n' {
-                pattern.push(bytes[i]);
-                pattern_pos += 1;
-            }
+        } else if c != b'\r' && c != b'\n' {
+            pattern[pattern_pos] = bytes[i];
+            pattern_pos += 1;
         }
 
         i += 1;
@@ -55,7 +61,7 @@ pub fn p1_bytes(bytes: &[u8], skip_new_lines: bool) -> usize {
     total
 }
 
-pub fn p2(s: &'static str) -> usize {
+pub const fn p2(s: &'static str) -> usize {
     p1_bytes(s.as_bytes(), true)
 }
 

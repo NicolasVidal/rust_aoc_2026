@@ -16,6 +16,10 @@ const D3_P1: usize = d3::p1(D3_INPUT);
 // #[allow(long_running_const_eval)]
 // const D3_P2: usize = d3::p2(D3_INPUT);
 
+const D4_INPUT: &str = include_str!("../days/d4/p1.txt");
+const D4_P1: usize = d4::p1(D4_INPUT);
+const D4_P2: usize = d4::p2(D4_INPUT);
+
 fn main() {
     println!("D1 P1 {D1_P1}");
     println!("D1 P2 {D1_P2}");
@@ -25,4 +29,7 @@ fn main() {
 
     println!("D3 P1 {D3_P1}");
     // println!("D3 P2 {D3_P2}");
+
+    println!("D4 P1 {D4_P1}");
+    println!("D4 P2 {D4_P2}");
 }

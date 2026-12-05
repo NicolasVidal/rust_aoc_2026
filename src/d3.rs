@@ -63,6 +63,7 @@ pub const fn p1_bytes(bytes: &[u8]) -> usize {
     total
 }
 
+#[allow(unused)]
 pub const fn p2(s: &'static str) -> usize {
     let bytes = s.as_bytes();
     let col_count = col_count(bytes);
